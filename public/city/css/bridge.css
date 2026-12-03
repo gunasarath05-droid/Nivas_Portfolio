@@ -1,0 +1,8 @@
+/* Backdrop mode inside the portfolio: the city alone, no HUD, no loader */
+body.folio-open .hud,
+body.folio-open #touch-controls,
+body.folio-open .popover { display: none !important; }
+body.folio-open #loading-overlay { opacity: 0; visibility: hidden; pointer-events: none; }
+body.folio-open #loading-overlay ~ * { transition: none; }
+/* The portfolio's "Back" button sits top-centre while exploring; keep the HUD's top-left brand clear of it */
+.hud-top-left .repo-link { display: none; }
