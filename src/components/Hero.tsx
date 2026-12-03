@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { profile, projects } from "@/lib/data";
+import { profile } from "@/lib/data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -34,13 +34,15 @@ export function Hero() {
   const captionOpacity = useTransform(p, [0.7, 0.85], [0, 1]);
   const captionY = useTransform(p, [0.7, 0.9], [40, 0]);
 
-  const feature = projects[2].pieces[1];
-
   return (
     <section ref={ref} className="hero" id="top">
       <div className="hero-pin">
         <motion.div className="hero-frame" style={{ clipPath }}>
-          <motion.img src={feature.src} alt="" style={{ scale: imgScale }} />
+          {/* A wide studio flat-lay on screens in landscape, the tall version on phones */}
+          <picture className="hero-bg">
+            <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-tall.webp" />
+            <motion.img src="/hero-wide.webp" alt="" style={{ scale: imgScale }} />
+          </picture>
           <div className="hero-frame-shade" />
           <motion.div
             ref={portrait}
