@@ -65,7 +65,8 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
       <iframe
         ref={frame}
         className="city-frame"
-        src="/city/index.html"
+        // Vercel serves the folder's index at /city/ (and 404s /city/index.html); `next dev` only serves the file path
+        src={process.env.NODE_ENV === "development" ? "/city/index.html" : "/city/"}
         title="Live 3D Manhattan"
         tabIndex={exploring ? 0 : -1}
         aria-hidden={!exploring}
