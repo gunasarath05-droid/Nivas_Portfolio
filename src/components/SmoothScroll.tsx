@@ -2,14 +2,12 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { useCity } from "./City";
 
+// Smooth, inertial scrolling for the whole site. The lightbox stops it while open (window.__lenis).
 export function SmoothScroll() {
-  const { exploring } = useCity();
-
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ duration: 1.1, anchors: { offset: -72 } });
+    const lenis = new Lenis({ duration: 1.15, anchors: { offset: -64 } });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     let id = 0;
     const raf = (t: number) => {
@@ -22,13 +20,5 @@ export function SmoothScroll() {
       lenis.destroy();
     };
   }, []);
-
-  useEffect(() => {
-    const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-    if (!lenis) return;
-    if (exploring) lenis.stop();
-    else lenis.start();
-  }, [exploring]);
-
   return null;
 }

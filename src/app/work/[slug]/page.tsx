@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
+import { ParallaxCover } from "@/components/ParallaxCover";
 import { Reveal } from "@/components/Reveal";
 import { projects } from "@/lib/data";
 
@@ -34,8 +35,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </Link>
         </Reveal>
         <Reveal delay={0.05}>
-          <p className="pp-kicker">
-            <span className="project-index">0{i + 1}</span> {p.category} · {p.year}
+          <p className="eyebrow">
+            0{i + 1} · {p.category} · {p.year}
           </p>
         </Reveal>
         <Reveal delay={0.1}>
@@ -64,20 +65,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Reveal>
       </header>
 
-      <div className="sheet pp-sheet">
-        <section className="section">
-          <Gallery pieces={p.pieces} title={p.title} masonry={p.category !== "Social"} />
-        </section>
+      <ParallaxCover src={p.cover} />
 
-        <Link href={`/work/${next.slug}`} className="next-project">
-          <span className="ci-label">Next project</span>
-          <span className="next-title">
-            {next.title} <span aria-hidden>→</span>
-          </span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={next.cover} alt="" loading="lazy" />
-        </Link>
-      </div>
+      <section className="section">
+        <Gallery pieces={p.pieces} title={p.title} masonry={p.category !== "Social"} />
+      </section>
+
+      <Link href={`/work/${next.slug}/`} className="next-project">
+        <span className="ci-label">Next project</span>
+        <span className="next-title">
+          {next.title} <span aria-hidden>→</span>
+        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={next.cover} alt="" loading="lazy" />
+      </Link>
     </main>
   );
 }

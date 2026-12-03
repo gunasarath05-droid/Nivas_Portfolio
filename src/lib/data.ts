@@ -109,8 +109,30 @@ export const photoThumbs = [
 ];
 
 export const services = [
-  { tool: "Photoshop", items: ["Social media design", "Photo manipulation", "Image retouching"] },
-  { tool: "Illustrator", items: ["Logo design", "Logo branding", "Package design", "Package branding"] },
+  {
+    n: "01",
+    title: "Social media design",
+    tool: "Adobe Photoshop",
+    items: ["Post & campaign creatives", "Carousels and stories", "Consistent brand feed"],
+    image: projects[0].pieces[1].src,
+    tone: "yellow",
+  },
+  {
+    n: "02",
+    title: "Logo, branding & packaging",
+    tool: "Adobe Illustrator",
+    items: ["Logo design", "Logo branding", "Package design", "Package branding"],
+    image: projects[1].pieces[3].src,
+    tone: "light",
+  },
+  {
+    n: "03",
+    title: "Photo manipulation & retouching",
+    tool: "Adobe Photoshop",
+    items: ["Photo manipulation", "Image retouching", "Photography"],
+    image: projects[2].pieces[4].src,
+    tone: "dark",
+  },
 ];
 
 export const tools = [

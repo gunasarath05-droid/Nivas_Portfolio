@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useScroll, useSpring } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useCity } from "./City";
 
 export function Nav() {
-  const { explore } = useCity();
-  const path = usePathname();
-  const home = path === "/";
+  const home = usePathname() === "/";
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -21,20 +21,22 @@ export function Nav() {
   const to = (hash: string) => (home ? hash : `/${hash}`);
 
   return (
-    <nav className={`nav ${scrolled ? "is-scrolled" : ""}`} aria-label="Main">
-      <Link className="nav-mark" href="/" aria-label="Nivas M, home">
-        <span className="bullet">NM</span>
-        <span>Nivas M</span>
-      </Link>
-      <div className="nav-links">
-        <Link href={to("#work")}>Work</Link>
-        <Link href={to("#about")}>About</Link>
-        <Link href={to("#contact")}>Contact</Link>
-        <button className="nav-explore" type="button" onClick={explore}>
-          <span className="nav-explore-long">Explore the city</span>
-          <span className="nav-explore-short">Explore</span>
-        </button>
-      </div>
-    </nav>
+    <>
+      <motion.div className="progress" style={{ scaleX: progress }} aria-hidden />
+      <nav className={`nav ${scrolled ? "is-scrolled" : ""}`} aria-label="Main">
+        <Link className="nav-mark" href="/" aria-label="Nivas M, home">
+          <span className="bullet">NM</span>
+          <span>Nivas M</span>
+        </Link>
+        <div className="nav-links">
+          <Link href={to("#work")}>Work</Link>
+          <Link href={to("#services")}>Services</Link>
+          <Link href={to("#about")}>About</Link>
+          <Link className="nav-cta" href={to("#contact")}>
+            Let’s talk
+          </Link>
+        </div>
+      </nav>
+    </>
   );
 }

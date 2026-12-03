@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Overpass, Instrument_Serif } from "next/font/google";
-import { CityProvider } from "@/components/City";
 import { Nav } from "@/components/Nav";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { profile } from "@/lib/data";
@@ -13,7 +12,7 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 export const metadata: Metadata = {
   title: { default: `${profile.name} — Graphic Designer`, template: `%s · ${profile.name}` },
   description:
-    "Portfolio of Nivas M, graphic designer: social media design, logo and brand identity, packaging and photography. Set over a live 3D New York you can drive through.",
+    "Portfolio of Nivas M, graphic designer: social media design, logo and brand identity, packaging and photography.",
   openGraph: {
     title: `${profile.name} — Graphic Designer`,
     description: "Social media design, branding, packaging and photography.",
@@ -29,13 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${overpass.variable} ${serif.variable}`}>
       <body>
-        <CityProvider>
-          <SmoothScroll />
-          <div className="site">
-            <Nav />
-            {children}
-          </div>
-        </CityProvider>
+        <SmoothScroll />
+        <Nav />
+        {children}
       </body>
     </html>
   );
